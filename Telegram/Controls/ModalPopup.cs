@@ -729,7 +729,7 @@ namespace Telegram.Controls
                 _resizeBatch = null;
             }
 
-            if (animate && _entered && !(_chromeHidden && _smokeHidden))
+            if (animate && _entered && PowerSavingPolicy.AreSmoothTransitionsEnabled && !(_chromeHidden && _smokeHidden))
             {
                 PlayCloseAnimation();
             }
@@ -793,7 +793,19 @@ namespace Telegram.Controls
             }
 
             _entered = true;
-            PlayOpenAnimation();
+            if (PowerSavingPolicy.AreSmoothTransitionsEnabled)
+            {
+                PlayOpenAnimation();
+            }
+            else
+            {
+                var root = ElementComposition.GetElementVisual(this);
+                root.StopAnimation("Opacity");
+                root.Opacity = 1;
+                var card = ElementComposition.GetElementVisual(CardRoot ?? (FrameworkElement)this);
+                card.StopAnimation("Scale");
+                card.Scale = Vector3.One;
+            }
 
             Opened?.Invoke(this, new ModalPopupOpenedEventArgs());
 
@@ -1057,16 +1069,11 @@ namespace Telegram.Controls
 
         #region Animation
 
-        // ContentDialogOpenCloseThemeTransition, which is what actually animates a ContentDialog -
-        // the storyboards in its template's DialogShowingStates never run. It is built in code, in
-        // ContentDialogOpenCloseThemeTransition::CreateStoryboardImpl (LayoutTransition_partial.cpp),
-        // and these are its numbers: the dialog settles INWARD from 1.05 rather than growing into
-        // place, on a cubic-bezier(0, 0, 0, 1), while opacity crosses linearly in a third of the time.
-        private static readonly TimeSpan OpenScaleDuration = TimeSpan.FromMilliseconds(250);   // s_OpenScaleDuration
-        private static readonly TimeSpan CloseScaleDuration = TimeSpan.FromMilliseconds(167);  // s_CloseScaleDuration
+        private static readonly TimeSpan OpenScaleDuration = TimeSpan.FromMilliseconds(300);   // s_OpenScaleDuration
+        private static readonly TimeSpan CloseScaleDuration = TimeSpan.FromMilliseconds(150);  // s_CloseScaleDuration
         private static readonly TimeSpan OpacityChangeDuration = TimeSpan.FromMilliseconds(83); // s_OpacityChangeDuration
 
-        private const float ScaledFactor = 1.05f;
+        private const float ScaledFactor = 0.94f;
 
         // A dialog sits higher than anything else that elevates. ElevationHelper.cpp's
         // s_elevationBaseDepth is 32 - what a flyout, a menu or a toast gets, plus 8 per nesting
@@ -1095,6 +1102,7 @@ namespace Telegram.Controls
 
             var scale = compositor.CreateVector3KeyFrameAnimation();
             scale.InsertKeyFrame(0, new Vector3(ScaledFactor, ScaledFactor, 1));
+            scale.InsertKeyFrame(0.74f, new Vector3(1.008f, 1.008f, 1), CreateSettleEasing(compositor));
             scale.InsertKeyFrame(1, Vector3.One, CreateSettleEasing(compositor));
             scale.Duration = OpenScaleDuration;
 

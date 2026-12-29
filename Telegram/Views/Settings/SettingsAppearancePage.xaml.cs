@@ -49,6 +49,8 @@ namespace Telegram.Views.Settings
 
         protected override void OnNavigatedTo(NavigatedEventArgs e)
         {
+            MaterialMotion.Enter(Message1, -14, 0, 270);
+            MaterialMotion.Enter(Message2, 14, 0, 270, 70);
             if (ViewModel.Window.UpdateChatTheme(ActualTheme, null, null, null, null))
             {
                 ViewModel.Aggregator.Publish(new UpdateDefaultBackground(false, ViewModel.ClientService.GetDefaultBackground(false)));

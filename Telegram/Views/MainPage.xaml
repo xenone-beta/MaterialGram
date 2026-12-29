@@ -712,6 +712,10 @@
                             </controls:ChatListListView>
                             <Button x:Name="ComposeButton"
                                     Click="ComposeButton_Click"
+                                    PointerEntered="OnComposeEntered"
+                                    Padding="0"
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
                                     AutomationProperties.Name="{CustomResource NewConversationShortcut}"
                                     ToolTipService.ToolTip="{CustomResource NewConversationShortcut}"
                                     Width="56"
@@ -741,14 +745,32 @@
                                             <Border Background="#18000000" CornerRadius="16" Margin="0,3,0,-3" />
                                             <Border Background="{ThemeResource MaterialPrimaryContainer}" CornerRadius="16" />
                                             <Border x:Name="StateLayer" Background="{ThemeResource MaterialOnPrimaryContainer}" CornerRadius="16" Opacity="0" />
-                                            <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                                      Glyph="&#xE996;"
-                                                      FontSize="24"
-                                                      Foreground="{ThemeResource MaterialOnPrimaryContainer}"
-                                                      AutomationProperties.AccessibilityView="Raw" />
+                                            <ContentPresenter Content="{TemplateBinding Content}"
+                                                              HorizontalContentAlignment="Stretch"
+                                                              VerticalContentAlignment="Stretch" />
                                         </Grid>
                                     </ControlTemplate>
                                 </Button.Template>
+                                <Grid Width="56" Height="56" CornerRadius="16" IsHitTestVisible="False">
+                                    <Ellipse x:Name="InkPulse"
+                                             Width="80" Height="80"
+                                             Margin="-12" Opacity="0"
+                                             Fill="{ThemeResource MaterialOnPrimaryContainer}"
+                                             RenderTransformOrigin="0.5,0.5">
+                                        <Ellipse.RenderTransform>
+                                            <CompositeTransform x:Name="InkTransform" />
+                                        </Ellipse.RenderTransform>
+                                    </Ellipse>
+                                    <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                              Glyph="&#xE996;" FontSize="24"
+                                              RenderTransformOrigin="0.5,0.5"
+                                              Foreground="{ThemeResource MaterialOnPrimaryContainer}"
+                                              AutomationProperties.AccessibilityView="Raw">
+                                        <FontIcon.RenderTransform>
+                                            <CompositeTransform x:Name="PenTransform" />
+                                        </FontIcon.RenderTransform>
+                                    </FontIcon>
+                                </Grid>
                             </Button>
 
                             <Border x:Name="ChatsGhost"

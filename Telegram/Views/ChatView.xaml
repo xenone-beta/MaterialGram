@@ -524,7 +524,7 @@
             <Border x:Name="HeaderCard"
                     x:FieldModifier="internal"
                     BackgroundSizing="OuterBorderEdge"
-                    Background="{ThemeResource PageSubHeaderBackgroundBrush2}"
+                    Background="{ThemeResource MaterialSurfaceContainer}"
                     BorderBrush="{ThemeResource NavigationViewContentGridBorderBrush}"
                     BorderThickness="0"
                     CornerRadius="24" />
@@ -650,6 +650,8 @@
                                                   Margin="0,-2,4,-2" />
 
                         <TextBlock x:Name="Title"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
                                    x:FieldModifier="internal"
                                    Foreground="{ThemeResource PageHeaderForegroundBrush}"
                                    Style="{StaticResource BaseTextBlockStyle}"
@@ -764,6 +766,7 @@
                                             Margin="0,0,-4,0"
                                             Grid.Column="1" />
                 <controls:MoreButton x:Name="HeaderMore"
+                                     Foreground="{ThemeResource MaterialPrimary}"
                                      Click="Menu_ContextRequested"
                                      CornerRadius="20"
                                      Grid.Column="2" />

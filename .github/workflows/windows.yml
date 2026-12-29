@@ -42,8 +42,9 @@ jobs:
         run: |
           & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /target:winexe /win32icon:Telegram.Installer\Telegram.ico "/out:$env:RUNNER_TEMP\MaterialGram.exe" /r:System.Security.dll Launcher.cs
           if ($LASTEXITCODE) { throw 'Launcher compilation failed' }
-          [xml](Get-Content Telegram/Views/MainPage.xaml -Raw) | Out-Null
-          [xml](Get-Content Telegram/Views/Authorization/AuthorizationPage.xaml -Raw) | Out-Null
+          foreach ($page in 'App','Themes/Generic','Themes/MenuFlyout_themeresources','Views/MainPage','Views/ChatView','Views/Authorization/AuthorizationPage','Views/SettingsPage','Views/Settings/SettingsAppearancePage','Controls/Cells/ChatCell') {
+            [xml](Get-Content "Telegram/$page.xaml" -Raw) | Out-Null
+          }
       - name: Bootstrap TDLib and WinUI
         run: |
           cmake --version
@@ -53,7 +54,7 @@ jobs:
         run: |
           .\Build.WinUI.ps1 -Platform x64 -Configuration Release -Unpackaged
           $dir = 'Telegram\bin\winui-unpackaged\x64\Release\publish'
-          foreach ($file in 'MaterialGram.Client.exe','MaterialGram.exe') {
+          foreach ($file in 'MaterialGram.Client.exe','MaterialGram.exe','Assets/MaterialGram.png','Assets/Tray/Default.ico','Assets/Tray/Muted.ico','Assets/Tray/Unmuted.ico') {
             if (!(Test-Path "$dir\$file")) { throw "Missing $file" }
           }
           Copy-Item LICENSE,MaterialGram-*.unigram-theme $dir

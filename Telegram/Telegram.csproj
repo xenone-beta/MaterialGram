@@ -990,6 +990,7 @@
     <Compile Include="Common\ImageHelper.cs" />
     <Compile Include="Common\MenuFlyoutHelper.cs" />
     <Compile Include="Common\MessageFileActions.cs" />
+    <Compile Include="Common\MaterialMotion.cs" />
     <Compile Include="Common\MenuFlyoutMorph.cs" />
     <Compile Include="Td\Api\PremiumLimitTypeConnectedAccounts.cs" />
     <Compile Include="Common\Scrim.cs" />
@@ -2843,6 +2844,7 @@
     <Content Include="Assets\Animations\AuthorizationStateWaitPassword.tgs" />
     <Content Include="Assets\Animations\MyStories.tgs" />
     <Content Include="Assets\Animations\Expired.tgs" />
+    <Content Include="Assets\MaterialGram.png" />
     <Content Include="Assets\Logos\WebAppLogo.scale-100.png" />
     <Content Include="Assets\Logos\WebAppLogo.scale-125.png" />
     <Content Include="Assets\Logos\WebAppLogo.scale-150.png" />

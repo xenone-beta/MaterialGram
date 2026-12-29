@@ -9,12 +9,12 @@
     <Thickness x:Key="MenuFlyoutItemDoublePlaceholderThemeThickness">56,0,0,0</Thickness>
 
     <x:Double x:Key="MenuFlyoutSeparatorHeight">1</x:Double>
-    <Thickness x:Key="MenuFlyoutPresenterThemePadding">0,2,0,2</Thickness>
+    <Thickness x:Key="MenuFlyoutPresenterThemePadding">0,8,0,8</Thickness>
     <x:Double x:Key="MenuFlyoutThemeMinHeight">32</x:Double>
     <Thickness x:Key="MenuFlyoutItemChevronMargin">24,0,0,-1</Thickness>
     <Thickness x:Key="MenuFlyoutSeparatorThemePadding">-4,1,-4,1</Thickness>
-    <Thickness x:Key="MenuFlyoutItemMargin">4,2,4,2</Thickness>
-    <Thickness x:Key="MenuFlyoutItemThemePadding">11,8,11,9</Thickness>
+    <Thickness x:Key="MenuFlyoutItemMargin">8,2,8,2</Thickness>
+    <Thickness x:Key="MenuFlyoutItemThemePadding">12,10,12,10</Thickness>
     <Thickness x:Key="MenuFlyoutItemThemePaddingNarrow">11,4,11,5</Thickness>
 
     <x:Double x:Key="SplitMenuFlyoutItemSeparatorHeight">18</x:Double>
@@ -22,6 +22,9 @@
 
     <Style TargetType="MenuFlyoutPresenter"
            BasedOn="{StaticResource DefaultMenuFlyoutPresenterStyle}">
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="Background" Value="{ThemeResource MaterialSurfaceContainerHigh}" />
+        <Setter Property="BorderBrush" Value="{ThemeResource MaterialOutlineVariant}" />
         <Setter Property="MaxHeight"
                 Value="500" />
     </Style>
@@ -70,7 +73,7 @@
         <Setter Property="KeyboardAcceleratorPlacementMode"
                 Value="Hidden" />
         <Setter Property="CornerRadius"
-                Value="{ThemeResource ControlCornerRadius}" />
+                Value="12" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="MenuFlyoutItem">
@@ -396,7 +399,7 @@
         <Setter Property="UseSystemFocusVisuals"
                 Value="True" />
         <Setter Property="CornerRadius"
-                Value="{ThemeResource ControlCornerRadius}" />
+                Value="12" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleMenuFlyoutItem">
@@ -575,7 +578,7 @@
         <Setter Property="KeyboardAcceleratorPlacementMode"
                 Value="Hidden" />
         <Setter Property="CornerRadius"
-                Value="{ThemeResource ControlCornerRadius}" />
+                Value="12" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="MenuFlyoutItem">
@@ -746,7 +749,7 @@
         <Setter Property="UseSystemFocusVisuals"
                 Value="True" />
         <Setter Property="CornerRadius"
-                Value="{ThemeResource ControlCornerRadius}" />
+                Value="12" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleMenuFlyoutItem">
@@ -932,7 +935,7 @@
         <Setter Property="UseSystemFocusVisuals"
                 Value="True" />
         <Setter Property="CornerRadius"
-                Value="{ThemeResource ControlCornerRadius}" />
+                Value="12" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleMenuFlyoutItem">
@@ -1108,7 +1111,7 @@
         <Setter Property="UseSystemFocusVisuals"
                 Value="{StaticResource UseSystemFocusVisuals}" />
         <Setter Property="CornerRadius"
-                Value="{ThemeResource ControlCornerRadius}" />
+                Value="12" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="MenuFlyoutSubItem">
@@ -1282,7 +1285,7 @@
         <Setter Property="KeyboardAcceleratorPlacementMode"
                 Value="Hidden" />
         <Setter Property="CornerRadius"
-                Value="{ThemeResource ControlCornerRadius}" />
+                Value="12" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="local:MenuFlyoutInfoItem">
@@ -1473,7 +1476,7 @@
         <Setter Property="KeyboardAcceleratorPlacementMode"
                 Value="Hidden" />
         <Setter Property="CornerRadius"
-                Value="{ThemeResource ControlCornerRadius}" />
+                Value="12" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="local:MenuFlyoutProfile">
@@ -1654,7 +1657,7 @@
         <Setter Property="KeyboardAcceleratorPlacementMode"
                 Value="Hidden" />
         <Setter Property="CornerRadius"
-                Value="{ThemeResource ControlCornerRadius}" />
+                Value="12" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="MenuFlyoutItem">
@@ -1816,7 +1819,7 @@
         <Setter Property="UseSystemFocusVisuals"
                 Value="{StaticResource UseSystemFocusVisuals}" />
         <Setter Property="CornerRadius"
-                Value="{ThemeResource ControlCornerRadius}" />
+                Value="12" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="MenuFlyoutItem">
@@ -1987,7 +1990,7 @@
         <Setter Property="UseSystemFocusVisuals"
                 Value="{StaticResource UseSystemFocusVisuals}" />
         <Setter Property="CornerRadius"
-                Value="{ThemeResource ControlCornerRadius}" />
+                Value="12" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="MenuFlyoutSubItem">
@@ -2163,7 +2166,7 @@
         <Setter Property="KeyboardAcceleratorPlacementMode"
                 Value="Hidden" />
         <Setter Property="CornerRadius"
-                Value="{ThemeResource ControlCornerRadius}" />
+                Value="12" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="local:MenuFlyoutReadDateItem">
@@ -2328,7 +2331,7 @@
         <Setter Property="FocusVisualMargin"
                 Value="0" />
         <Setter Property="CornerRadius"
-                Value="{ThemeResource ControlCornerRadius}" />
+                Value="12" />
         <Setter Property="IsThumbToolTipEnabled"
                 Value="False" />
         <Setter Property="Template">
@@ -2468,7 +2471,7 @@
         <Setter Property="FocusVisualMargin"
                 Value="0" />
         <Setter Property="CornerRadius"
-                Value="{ThemeResource ControlCornerRadius}" />
+                Value="12" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="local:MenuFlyoutSlider">
@@ -2516,7 +2519,7 @@
         <Setter Property="UseSystemFocusVisuals"
                 Value="{StaticResource UseSystemFocusVisuals}" />
         <!--<Setter Property="CornerRadius"
-                Value="{ThemeResource ControlCornerRadius}" />-->
+                Value="12" />-->
         <Setter Property="CornerRadius"
                 Value="0,4,4,0" />
         <Setter Property="HorizontalAlignment"
@@ -2542,7 +2545,7 @@
                                 <Setter Property="FocusVisualMargin"
                                         Value="-3" />
                                 <Setter Property="CornerRadius"
-                                        Value="{ThemeResource ControlCornerRadius}" />
+                                        Value="12" />
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="Button">
@@ -2728,7 +2731,7 @@
         <Setter Property="KeyboardAcceleratorPlacementMode"
                 Value="Hidden" />
         <Setter Property="CornerRadius"
-                Value="{ThemeResource ControlCornerRadius}" />
+                Value="12" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="local:MenuFlyoutButton">
@@ -2865,7 +2868,7 @@
         <Setter Property="KeyboardAcceleratorPlacementMode"
                 Value="Hidden" />
         <Setter Property="CornerRadius"
-                Value="{ThemeResource ControlCornerRadius}" />
+                Value="12" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="local:MenuFlyoutChatFolder">

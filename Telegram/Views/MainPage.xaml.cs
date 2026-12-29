@@ -1529,6 +1529,8 @@ namespace Telegram.Views
 
         private async void OnLoaded(object sender, RoutedEventArgs e)
         {
+            MaterialMotion.Enter(ComposeButton, 0, 28, 380, 65);
+            MaterialMotion.Enter(MainHeader, 0, -12, 300);
             if (_clientService.TryGetUser(_clientService.Options.MyId, out User user))
             {
                 UpdateUser(user);
@@ -4775,8 +4777,14 @@ namespace Telegram.Views
             HideTopicList();
         }
 
+        private void OnComposeEntered(object sender, PointerRoutedEventArgs e)
+        {
+            MaterialMotion.Feedback(null, PenTransform, 0.88, -12);
+        }
+
         private void ComposeButton_Click(object sender, RoutedEventArgs e)
         {
+            MaterialMotion.Feedback(InkPulse, InkTransform, 0.08, 0);
             if (ViewModel.ClientService.FreezeState.IsFrozen)
             {
                 ViewModel.NavigationService.ShowPopup(new FrozenPopup(ViewModel.ClientService.FreezeState));

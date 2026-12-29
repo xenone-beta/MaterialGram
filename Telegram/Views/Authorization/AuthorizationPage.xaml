@@ -30,14 +30,10 @@
             <Border x:Name="Logo2Panel"
                     Width="160"
                     Height="160">
-                <Border x:Name="Logo2"
-                        Background="#6750A4"
-                        Width="160"
-                        Height="160"
-                        CornerRadius="48">
-                    <Path Fill="White"
-                          StrokeThickness="0"
-                          Data="M32,112 L32,48 Q32,32 46,42 L80,76 L114,42 Q128,32 128,48 L128,112 Q120,126 110,112 L110,72 L80,102 L50,72 L50,112 Q40,126 32,112 Z" />
+                <Border x:Name="Logo2" Width="160" Height="160">
+                    <Image Source="ms-appx:///Assets/MaterialGram.png"
+                           Stretch="Uniform"
+                           AutomationProperties.AccessibilityView="Raw" />
                 </Border>
             </Border>
 
@@ -140,14 +136,10 @@
                 <Border x:Name="Logo1Panel"
                         Width="48"
                         Height="48">
-                    <Border x:Name="Logo1"
-                            Background="#6750A4"
-                            Width="48"
-                            Height="48"
-                            CornerRadius="24">
-                        <Path Fill="White"
-                              StrokeThickness="0"
-                              Data="M9,33 L9,15 Q9,10 14,13 L24,23 L34,13 Q39,10 39,15 L39,33 Q39,38 34,35 L34,23 L24,33 L14,23 L14,33 Q14,38 9,33 Z" />
+                    <Border x:Name="Logo1" Width="48" Height="48">
+                        <Image Source="ms-appx:///Assets/MaterialGram.png"
+                               Stretch="Uniform"
+                               AutomationProperties.AccessibilityView="Raw" />
                     </Border>
                 </Border>
             </Grid>

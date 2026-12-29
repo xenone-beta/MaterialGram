@@ -156,7 +156,9 @@ namespace Telegram.Controls
             {
                 UIElement paneContentGrid = this;
 
-                if ((prevIndicator != nextIndicator) && paneContentGrid != null && prevIndicator != null && nextIndicator != null /*&& SharedHelpers::IsAnimationsEnabled()*/)
+                if ((prevIndicator != nextIndicator) && paneContentGrid != null && prevIndicator != null && nextIndicator != null && PowerSavingPolicy.AreSmoothTransitionsEnabled
+                    && prevIndicator.ActualSize.X > 0 && prevIndicator.ActualSize.Y > 0
+                    && nextIndicator.ActualSize.X > 0 && nextIndicator.ActualSize.Y > 0)
                 {
                     // Make sure both indicators are visible and in their original locations
                     ResetElementAnimationProperties(prevIndicator, 1.0f);

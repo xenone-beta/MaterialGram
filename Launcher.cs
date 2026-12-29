@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 
 [assembly: System.Reflection.AssemblyTitle("MaterialGram")]
 [assembly: System.Reflection.AssemblyProduct("MaterialGram")]
@@ -26,29 +27,93 @@ internal sealed class Launcher : Form
         Text = "MaterialGram";
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Font = new Font("Segoe UI", 11);
-        BackColor = Color.FromArgb(250,246,255);
+        BackColor = Color.FromArgb(248,246,255);
+        ForeColor = Color.FromArgb(30,26,44);
         StartPosition = FormStartPosition.CenterScreen;
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
-        ClientSize = new Size(420, 374);
-        Add(new Label { Text="MaterialGram", Font=new Font("Segoe UI", 19, FontStyle.Bold) }, 18, 46);
-        Add(new Label { Text="api_id" }, 78, 24);
-        Add(id,104,30);
-        Add(new Label { Text="api_hash" },146,24);
-        Add(hash,172,30);
-        Add(remember,213,30);
-        Add(next,258,46);
-        Add(keys,322,32);
+        AutoScaleMode = AutoScaleMode.None;
+        ClientSize = new Size(464,528);
+        DoubleBuffered = true;
+        var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Assets","MaterialGram.png");
+        var logo = new PictureBox { SizeMode=PictureBoxSizeMode.Zoom, BackColor=Color.Transparent };
+        logo.Image = File.Exists(path) ? Image.FromFile(path) : Icon.ToBitmap();
+        logo.SetBounds(28,30,76,76);
+        Controls.Add(logo);
+        Add(new Label { Text="MaterialGram", Font=new Font("Segoe UI",21,FontStyle.Bold), BackColor=Color.Transparent }, 116,33,318,44);
+        Add(new Label { Text="Клиент Telegram для Windows", ForeColor=Color.FromArgb(81,70,113), BackColor=Color.Transparent }, 119,78,316,28);
+        Add(new Label { Text="Ключи приложения", Font=new Font("Segoe UI Semibold",14) }, 31,150,390,34);
+        Field(id,"api_id",200);
+        Field(hash,"api_hash",280);
+        Add(remember,34,358,394,30);
+        next.FlatAppearance.BorderSize = 0;
+        next.FlatAppearance.MouseOverBackColor = Color.FromArgb(90,58,162);
+        next.FlatAppearance.MouseDownBackColor = Color.FromArgb(69,43,136);
+        Add(next,32,404,400,48);
+        using(var outline = Rounded(0,0,400,48,24)) next.Region = new Region(outline);
+        keys.TextAlign=ContentAlignment.MiddleCenter;
+        keys.LinkBehavior=LinkBehavior.HoverUnderline;
+        keys.LinkColor=Color.FromArgb(92,62,162);
+        Add(keys,32,465,400,32);
         next.Click += Open;
         keys.LinkClicked += Website;
         AcceptButton = next;
     }
 
-    void Add(Control control, int y, int h)
+    static GraphicsPath Rounded(int x,int y,int width,int height,int radius)
     {
-        control.SetBounds(30,y,360,h);
+        int d=2*radius;
+        var p=new GraphicsPath();
+        p.AddArc(x,y,d,d,180,90);
+        p.AddArc(x+width-d,y,d,d,270,90);
+        p.AddArc(x+width-d,y+height-d,d,d,0,90);
+        p.AddArc(x,y+height-d,d,d,90,90);
+        p.CloseFigure();
+        return p;
+    }
+
+    void Field(TextBox box, string label, int y)
+    {
+        box.AccessibleName=label;
+        box.BorderStyle=BorderStyle.None;
+        box.BackColor=Color.FromArgb(237,232,248);
+        box.ForeColor=ForeColor;
+        box.GotFocus += FocusChanged;
+        box.LostFocus += FocusChanged;
+        Add(new Label { Text=label, ForeColor=Color.FromArgb(81,70,113) },34,y,390,22);
+        Add(box,48,y+35,368,28);
+    }
+
+    void FocusChanged(object sender, EventArgs e)
+    {
+        Invalidate();
+    }
+
+    protected override void OnPaintBackground(PaintEventArgs e)
+    {
+        base.OnPaintBackground(e);
+        e.Graphics.SmoothingMode=SmoothingMode.AntiAlias;
+        using(var fill=new LinearGradientBrush(new Rectangle(0,0,464,132),Color.FromArgb(229,219,255),Color.FromArgb(214,247,241),18f))
+            e.Graphics.FillRectangle(fill,0,0,464,132);
+        foreach(var box in new[]{id,hash})
+        {
+            if(box==null || box.Top==0)continue;
+            using(var shape=Rounded(32,box.Top-11,400,44,12))
+            using(var b=new SolidBrush(box.BackColor))
+            using(var p=new Pen(Color.FromArgb(103,80,164),2))
+            {
+                e.Graphics.FillPath(b,shape);
+                if(box.Focused)e.Graphics.DrawPath(p,shape);
+            }
+        }
+    }
+
+    void Add(Control control, int x, int y, int width, int height)
+    {
+        control.SetBounds(x,y,width,height);
         Controls.Add(control);
     }
+
 
     void Website(object sender, LinkLabelLinkClickedEventArgs e)
     {

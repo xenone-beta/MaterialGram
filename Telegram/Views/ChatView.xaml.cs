@@ -837,6 +837,10 @@ namespace Telegram.Views
                 // After the reset, never before it: a shown view lays out nested inside the reset
                 // and prepares containers in the middle of it.
                 ShowParked();
+                MaterialMotion.Enter(PhotoRoot, -8, 0, 230);
+                MaterialMotion.Enter(TitleRoot, 12, 0, 270);
+                MaterialMotion.Enter(Subtitle, 12, 0, 270, 32);
+                MaterialMotion.Enter(ButtonAttach, 0, 6, 240);
 
                 viewModel.Initialized -= OnInitialized;
 

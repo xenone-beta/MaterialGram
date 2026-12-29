@@ -54,6 +54,12 @@ namespace Telegram.Views
 
         private readonly Dictionary<Type, object> _settings;
 
+        private void OnSettingsLoaded(object sender, RoutedEventArgs e)
+        {
+            MaterialMotion.Enter(AccountCard, 0, 12, 300);
+            MaterialMotion.Enter(Navigation, 0, 16, 320, 40);
+        }
+
         public void Dispose()
         {
             Bindings?.StopTracking();

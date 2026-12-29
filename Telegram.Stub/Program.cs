@@ -40,7 +40,7 @@ namespace Telegram.Stub
 
                 // The three icons are resources of this executable, addressed by the id
                 // NotifyIconIcon carries. The app resolves the same names to files instead.
-                _context = new NotifyIcon(ResolveIcon, "Unigram");
+                _context = new NotifyIcon(ResolveIcon, "MaterialGram");
                 _mutex.ReleaseMutex();
             }
         }

@@ -269,6 +269,11 @@ if ($Unpackaged) {
     # In app\ with everything else; the app copies it out to the root before running it.
     Copy-Item (Join-Path $PSScriptRoot "$Platform\$Configuration\Updater.exe") $publish -Force
 
+    $assets = Join-Path $publish 'Assets'
+    $tray = Join-Path $assets 'Tray'
+    New-Item -ItemType Directory -Force -Path $tray | Out-Null
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Telegram\Assets\MaterialGram.png') -Destination $assets -Force
+    Copy-Item -Path (Join-Path $PSScriptRoot 'Telegram\Assets\Tray\*.ico') -Destination $tray -Force
     Rename-Item -LiteralPath (Join-Path $publish 'Telegram.exe') -NewName 'MaterialGram.Client.exe'
     $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
     & $compiler /nologo /codepage:65001 /target:winexe "/win32icon:$PSScriptRoot\Telegram.Installer\Telegram.ico" "/out:$publish\MaterialGram.exe" /r:System.Security.dll "$PSScriptRoot\Launcher.cs"

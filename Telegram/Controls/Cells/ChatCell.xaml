@@ -175,6 +175,8 @@
                                                           VerticalAlignment="Bottom"
                                                           Margin="0,-2,4,-2" />
                                 <TextBlock x:Name="TitleLabel"
+                                           FontSize="15"
+                                           FontWeight="SemiBold"
                                            MaxLines="1"
                                            TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis"
@@ -301,6 +303,8 @@
                                            Margin="-2" />
                             </Border>
                             <controls:BadgeControl x:Name="UnreadBadge"
+                                                   Background="{ThemeResource MaterialPrimary}"
+                                                   Foreground="{ThemeResource MaterialOnPrimary}"
                                                    VerticalAlignment="Top"
                                                    HorizontalAlignment="Right"
                                                    Margin="4,2,0,0"

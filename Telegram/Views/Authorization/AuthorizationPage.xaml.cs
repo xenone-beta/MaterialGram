@@ -6,7 +6,6 @@
 //
 
 using System;
-using System.Numerics;
 using Telegram.Common;
 using Telegram.Controls;
 using Telegram.Navigation.Services;
@@ -94,6 +93,10 @@ namespace Telegram.Views.Authorization
 
         private void OnLoaded(object sender, RoutedEventArgs e)
         {
+            MaterialMotion.Enter(Logo1Panel, -8, 12, 400);
+            MaterialMotion.Enter(Logo2Panel, -8, 12, 400);
+            MaterialMotion.Enter(TokenInnerPanel, 0, 16, 320, 55);
+            MaterialMotion.Enter(PhoneInnerPanel, 0, 16, 320, 55);
             PrimaryInput.Focus(FocusState.Keyboard);
         }
 
@@ -111,170 +114,24 @@ namespace Telegram.Views.Authorization
             }
         }
 
-        private async void Switch1_Click(object sender, RoutedEventArgs e)
+        private void Switch1_Click(object sender, RoutedEventArgs e)
         {
-            Logger.Info();
-
             _waiting = false;
-            TokenPanel.Visibility = Visibility.Visible;
+            TokenPanel.Visibility = Visibility.Collapsed;
             PhonePanel.Visibility = Visibility.Visible;
-
-            await PhonePanel.UpdateLayoutAsync();
-
-            var logo1 = ElementComposition.GetElementVisual(Logo1);
-            var logo2 = ElementComposition.GetElementVisual(Logo2);
-            var token = ElementComposition.GetElementVisual(TokenRoot);
-            var inner1 = ElementComposition.GetElementVisual(TokenInnerPanel);
-            var inner2 = ElementComposition.GetElementVisual(PhoneInnerPanel);
-
-            var transform1 = Logo2Panel.TransformToVisual(Logo1Panel);
-            var point1 = transform1.TransformVector2();
-
-            var transform2 = Logo1Panel.TransformToVisual(Logo2Panel);
-            var point2 = transform2.TransformVector2();
-
-            var batch = BootStrapper.Current.Compositor.CreateScopedBatch(CompositionBatchTypes.Animation);
-            batch.Completed += (s, args) =>
-            {
-                TokenPanel.Visibility = Visibility.Collapsed;
-                PhonePanel.Visibility = Visibility.Visible;
-            };
-
-            // Small to big
-            var offset1 = BootStrapper.Current.Compositor.CreateVector3KeyFrameAnimation();
-            offset1.InsertKeyFrame(0, new Vector3());
-            offset1.InsertKeyFrame(1, new Vector3(point1.X, point1.Y, 0));
-
-            var scale1 = BootStrapper.Current.Compositor.CreateVector3KeyFrameAnimation();
-            scale1.InsertKeyFrame(0, new Vector3(1));
-            scale1.InsertKeyFrame(1, new Vector3(160f / 48f));
-
-            var opacity1 = BootStrapper.Current.Compositor.CreateScalarKeyFrameAnimation();
-            opacity1.InsertKeyFrame(0, 1);
-            opacity1.InsertKeyFrame(1, 0);
-
-            logo1.StartAnimation("Offset", offset1);
-            logo1.StartAnimation("Scale", scale1);
-            logo1.StartAnimation("Opacity", opacity1);
-
-            // Big to small
-            var offset2 = BootStrapper.Current.Compositor.CreateVector3KeyFrameAnimation();
-            offset2.InsertKeyFrame(0, new Vector3(point2.X, point2.Y, 0));
-            offset2.InsertKeyFrame(1, new Vector3());
-
-            var scale2 = BootStrapper.Current.Compositor.CreateVector3KeyFrameAnimation();
-            scale2.InsertKeyFrame(0, new Vector3(48f / 160f));
-            scale2.InsertKeyFrame(1, new Vector3(1));
-
-            var opacity2 = BootStrapper.Current.Compositor.CreateScalarKeyFrameAnimation();
-            opacity2.InsertKeyFrame(0, 0);
-            opacity2.InsertKeyFrame(1, 1);
-
-            logo2.StartAnimation("Offset", offset2);
-            logo2.StartAnimation("Scale", scale2);
-            logo2.StartAnimation("Opacity", opacity2);
-
-            // Other
-            var scale3 = BootStrapper.Current.Compositor.CreateVector3KeyFrameAnimation();
-            scale3.InsertKeyFrame(0, new Vector3(1));
-            scale3.InsertKeyFrame(1, new Vector3(0));
-
-            var opacity3 = BootStrapper.Current.Compositor.CreateScalarKeyFrameAnimation();
-            opacity3.InsertKeyFrame(0, 1);
-            opacity3.InsertKeyFrame(1, 0);
-
-            token.CenterPoint = new Vector3(120);
-            token.StartAnimation("Opacity", opacity3);
-            token.StartAnimation("Scale", scale3);
-
-            inner1.StartAnimation("Opacity", opacity1);
-            inner2.StartAnimation("Opacity", opacity2);
-
-            batch.End();
+            MaterialMotion.Enter(PhonePanel, 28, 0, 320);
+            MaterialMotion.Enter(Logo2Panel, -16, 12, 400);
+            PrimaryInput.Focus(FocusState.Keyboard);
         }
 
-        private async void Switch2_Click(object sender, RoutedEventArgs e)
+        private void Switch2_Click(object sender, RoutedEventArgs e)
         {
-            Logger.Info();
-
-            ViewModel.Switch();
-
             _waiting = true;
+            PhonePanel.Visibility = Visibility.Collapsed;
             TokenPanel.Visibility = Visibility.Visible;
-            PhonePanel.Visibility = Visibility.Visible;
-
-            await TokenPanel.UpdateLayoutAsync();
-
-            var logo1 = ElementComposition.GetElementVisual(Logo1);
-            var logo2 = ElementComposition.GetElementVisual(Logo2);
-            var token = ElementComposition.GetElementVisual(TokenRoot);
-            var inner1 = ElementComposition.GetElementVisual(TokenInnerPanel);
-            var inner2 = ElementComposition.GetElementVisual(PhoneInnerPanel);
-
-            var transform1 = Logo2Panel.TransformToVisual(Logo1Panel);
-            var point1 = transform1.TransformVector2();
-
-            var transform2 = Logo1Panel.TransformToVisual(Logo2Panel);
-            var point2 = transform2.TransformVector2();
-
-            var batch = BootStrapper.Current.Compositor.CreateScopedBatch(CompositionBatchTypes.Animation);
-            batch.Completed += (s, args) =>
-            {
-                TokenPanel.Visibility = Visibility.Visible;
-                PhonePanel.Visibility = Visibility.Collapsed;
-            };
-
-            // Small to big
-            var offset1 = BootStrapper.Current.Compositor.CreateVector3KeyFrameAnimation();
-            offset1.InsertKeyFrame(1, new Vector3());
-            offset1.InsertKeyFrame(0, new Vector3(point1.X, point1.Y, 0));
-
-            var scale1 = BootStrapper.Current.Compositor.CreateVector3KeyFrameAnimation();
-            scale1.InsertKeyFrame(1, new Vector3(1));
-            scale1.InsertKeyFrame(0, new Vector3(160f / 48f));
-
-            var opacity1 = BootStrapper.Current.Compositor.CreateScalarKeyFrameAnimation();
-            opacity1.InsertKeyFrame(1, 1);
-            opacity1.InsertKeyFrame(0, 0);
-
-            logo1.StartAnimation("Offset", offset1);
-            logo1.StartAnimation("Scale", scale1);
-            logo1.StartAnimation("Opacity", opacity1);
-
-            // Big to small
-            var offset2 = BootStrapper.Current.Compositor.CreateVector3KeyFrameAnimation();
-            offset2.InsertKeyFrame(1, new Vector3(point2.X, point2.Y, 0));
-            offset2.InsertKeyFrame(0, new Vector3());
-
-            var scale2 = BootStrapper.Current.Compositor.CreateVector3KeyFrameAnimation();
-            scale2.InsertKeyFrame(1, new Vector3(48f / 160f));
-            scale2.InsertKeyFrame(0, new Vector3(1));
-
-            var opacity2 = BootStrapper.Current.Compositor.CreateScalarKeyFrameAnimation();
-            opacity2.InsertKeyFrame(1, 0);
-            opacity2.InsertKeyFrame(0, 1);
-
-            logo2.StartAnimation("Offset", offset2);
-            logo2.StartAnimation("Scale", scale2);
-            logo2.StartAnimation("Opacity", opacity2);
-
-            // Other
-            var scale3 = BootStrapper.Current.Compositor.CreateVector3KeyFrameAnimation();
-            scale3.InsertKeyFrame(0, new Vector3(0));
-            scale3.InsertKeyFrame(1, new Vector3(1));
-
-            var opacity3 = BootStrapper.Current.Compositor.CreateScalarKeyFrameAnimation();
-            opacity3.InsertKeyFrame(0, 0);
-            opacity3.InsertKeyFrame(1, 1);
-
-            token.CenterPoint = new Vector3(120);
-            token.StartAnimation("Opacity", opacity3);
-            token.StartAnimation("Scale", scale3);
-
-            inner1.StartAnimation("Opacity", opacity1);
-            inner2.StartAnimation("Opacity", opacity2);
-
-            batch.End();
+            ViewModel.Switch();
+            MaterialMotion.Enter(TokenPanel, -28, 0, 320);
+            MaterialMotion.Enter(Logo1Panel, -12, 8, 380);
         }
 
         public void UpdateQrCodeMode(QrCodeMode mode)
@@ -312,6 +169,12 @@ namespace Telegram.Views.Authorization
         {
             if (firstTime is false)
             {
+                return;
+            }
+
+            if (!PowerSavingPolicy.AreSmoothTransitionsEnabled)
+            {
+                TokenPlaceholder.Source = null;
                 return;
             }
 
