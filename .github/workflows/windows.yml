@@ -1,0 +1,67 @@
+name: Material Gram Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: materialgram-windows-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 360
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Prepare tools
+        run: |
+          git config --global core.longpaths true
+          dotnet new globaljson --sdk-version 10.0.100 --roll-forward latestFeature
+          dotnet --version
+          if (!(Get-Command php -ErrorAction SilentlyContinue)) {
+            choco install php -y --no-progress
+            if ($LASTEXITCODE) { throw 'PHP installation failed' }
+            $php = Get-ChildItem C:\tools -Filter php.exe -Recurse | Select-Object -First 1
+            if (!$php) { throw 'PHP missing' }
+            $php.DirectoryName >> $env:GITHUB_PATH
+          }
+          python -m pip install "cmake>=4.4,<5"
+          if ($LASTEXITCODE) { throw 'CMake installation failed' }
+          (python -c "import cmake;print(cmake.CMAKE_BIN_DIR)") >> $env:GITHUB_PATH
+          Get-PSDrive -PSProvider FileSystem
+      - name: Build launcher and check markup
+        run: |
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /target:winexe /win32icon:Telegram.Installer\Telegram.ico "/out:$env:RUNNER_TEMP\MaterialGram.exe" /r:System.Security.dll Launcher.cs
+          if ($LASTEXITCODE) { throw 'Launcher compilation failed' }
+          [xml](Get-Content Telegram/Views/MainPage.xaml -Raw) | Out-Null
+          [xml](Get-Content Telegram/Views/Authorization/AuthorizationPage.xaml -Raw) | Out-Null
+      - name: Bootstrap TDLib and WinUI
+        run: |
+          cmake --version
+          php --version
+          .\Bootstrap.ps1 -Arch x64 -Target windows
+      - name: Publish WinUI
+        run: |
+          .\Build.WinUI.ps1 -Platform x64 -Configuration Release -Unpackaged
+          $dir = 'Telegram\bin\winui-unpackaged\x64\Release\publish'
+          foreach ($file in 'Telegram.exe','MaterialGram.exe') {
+            if (!(Test-Path "$dir\$file")) { throw "Missing $file" }
+          }
+          Copy-Item LICENSE,MaterialGram-*.unigram-theme $dir
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MaterialGram-Windows-x64
+          path: |
+            Telegram/bin/winui-unpackaged/x64/Release/publish/**
+            !Telegram/bin/winui-unpackaged/x64/Release/publish/**/*.pdb
+          if-no-files-found: error
+          retention-days: 14

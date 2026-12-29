@@ -1,0 +1,34 @@
+!
+name: Material Gram Dark
+parent: 4
+base: night
+accent: #FFD0BCFF
+outgoing: #FFD0BCFF
+fill: 4F378B
+#
+ApplicationPageBackgroundThemeBrush: #FF1C1B1F
+ChatPageBackgroundBrush: #FF211F26
+ContentDialogBackground: #FF2B2930
+PageHeaderForegroundBrush: #FFE6E0E9
+PageTitleBackgroundBrush: #FF211F26
+PageHeaderBackgroundBrush: #FF1C1B1F
+PageHeaderBorderBrush: #FF34313B
+PageSubHeaderBackgroundBrush: #FF211F26
+PageBackgroundDarkBrush: #FF141218
+TelegramSeparatorMediumBrush: #FF393541
+ChatUnreadBadgeMutedBrush: #FF4A4458
+ChatUnreadLabelMutedBrush: #FFE8DEF8
+ChatOnlineBadgeBrush: #FF80CBC4
+ChatDraftLabelBrush: #FFFFB4AB
+MessageReactionBackgroundOutgoing: #FF443461
+MessageReactionForegroundOutgoing: #FFEADDFF
+MessageReactionChosenBackgroundOutgoing: #FFD0BCFF
+MessageReactionChosenForegroundOutgoing: #FF381E72
+MessageBackgroundOutgoing: #FF4F378B
+MessageBackgroundIncoming: #FF2B2930
+MessageForegroundOutgoing: #FFFFFFFF
+MessageSubtleLabelOutgoing: #FFEADDFF
+MessageSubtleLabelIncoming: #FFCAC4D0
+ChatUnreadBadgeBrush: #FFD0BCFF
+ChatUnreadLabelBrush: #FF381E72
+ChatFromLabelBrush: #FFD0BCFF

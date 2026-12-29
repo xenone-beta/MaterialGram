@@ -1,0 +1,34 @@
+!
+name: Material Gram Light
+parent: 2
+base: classic
+accent: #FF6750A4
+outgoing: #FF6750A4
+fill: EADDFF
+#
+ApplicationPageBackgroundThemeBrush: #FFFFFBFE
+ChatPageBackgroundBrush: #FFF7F2FA
+ContentDialogBackground: #FFF3EDF7
+PageHeaderForegroundBrush: #FF1D1B20
+PageTitleBackgroundBrush: #FFF3EDF7
+PageHeaderBackgroundBrush: #FFFFFBFE
+PageHeaderBorderBrush: #FFE7E0EC
+PageSubHeaderBackgroundBrush: #FFF7F2FA
+PageBackgroundDarkBrush: #FFF3EDF7
+TelegramSeparatorMediumBrush: #FFE7E0EC
+ChatUnreadBadgeMutedBrush: #FFE8DEF8
+ChatUnreadLabelMutedBrush: #FF1D192B
+ChatOnlineBadgeBrush: #FF00796B
+ChatDraftLabelBrush: #FFB3261E
+MessageReactionBackgroundOutgoing: #FFD5C5FA
+MessageReactionForegroundOutgoing: #FF381E72
+MessageReactionChosenBackgroundOutgoing: #FF6750A4
+MessageReactionChosenForegroundOutgoing: #FFFFFFFF
+MessageBackgroundOutgoing: #FFEADDFF
+MessageBackgroundIncoming: #FFFFFBFE
+MessageForegroundOutgoing: #FF21005D
+MessageSubtleLabelOutgoing: #FF594782
+MessageSubtleLabelIncoming: #FF49454F
+ChatUnreadBadgeBrush: #FF6750A4
+ChatUnreadLabelBrush: #FFFFFFFF
+ChatFromLabelBrush: #FF6750A4
