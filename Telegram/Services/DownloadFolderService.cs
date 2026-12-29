@@ -110,7 +110,7 @@ namespace Telegram.Services
 
 #if UNPACKAGED
         // Not the localized app name: a translation would move the folder.
-        private const string UnpackagedFolderName = "Telegram";
+        private const string UnpackagedFolderName = "MaterialGram";
 #endif
 
         public bool IsSupported => ApiInfo.HasDownloadFolder;

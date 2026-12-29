@@ -269,9 +269,10 @@ if ($Unpackaged) {
     # In app\ with everything else; the app copies it out to the root before running it.
     Copy-Item (Join-Path $PSScriptRoot "$Platform\$Configuration\Updater.exe") $publish -Force
 
+    Rename-Item -LiteralPath (Join-Path $publish 'Telegram.exe') -NewName 'MaterialGram.Client.exe'
     $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
     & $compiler /nologo /codepage:65001 /target:winexe "/win32icon:$PSScriptRoot\Telegram.Installer\Telegram.ico" "/out:$publish\MaterialGram.exe" /r:System.Security.dll "$PSScriptRoot\Launcher.cs"
-    if ($LASTEXITCODE -ne 0) { throw 'Material Gram launcher failed to build.' }
+    if ($LASTEXITCODE -ne 0) { throw 'MaterialGram launcher failed to build.' }
 
     $output = Split-Path $publish -Parent
     $files = Get-ChildItem $publish -Recurse -File | Where-Object Extension -ne '.pdb'
@@ -292,7 +293,7 @@ if ($Unpackaged) {
 
     Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 
-    $package = Join-Path $output "Telegram-$Version-$arch.zip"
+    $package = Join-Path $output "MaterialGram-$Version-$arch.zip"
     if (Test-Path $package) {
         Remove-Item $package -Force
     }
@@ -344,7 +345,7 @@ if ($Unpackaged) {
         }
     }
 
-    $symbolsPackage = Join-Path $output "Telegram-$Version-$arch-symbols.zip"
+    $symbolsPackage = Join-Path $output "MaterialGram-$Version-$arch-symbols.zip"
     if (Test-Path $symbolsPackage) {
         Remove-Item $symbolsPackage -Force
     }

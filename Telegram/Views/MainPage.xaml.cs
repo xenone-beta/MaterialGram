@@ -1097,7 +1097,7 @@ namespace Telegram.Views
         private void HideState()
         {
             State.IsIndeterminate = false;
-            StateLabel.Text = "Material Gram";
+            StateLabel.Text = "MaterialGram";
 
             MasterDetail.SetConnectionState(null);
         }
@@ -1573,7 +1573,7 @@ namespace Telegram.Views
                 AppSettings.Diagnostics.IsLastErrorDiskFull = false;
 
                 // TODO: Missing translation
-                var confirm = await ViewModel.ShowPopupAsync("Unigram has previously failed to launch because the device storage was full.\r\n\r\nMake sure there's enough storage space available and press **OK** to continue.", "Disk storage is full", Strings.OK, Strings.StorageUsage);
+                var confirm = await ViewModel.ShowPopupAsync("MaterialGram has previously failed to launch because the device storage was full.\r\n\r\nMake sure there's enough storage space available and press **OK** to continue.", "Disk storage is full", Strings.OK, Strings.StorageUsage);
                 if (confirm == ModalPopupResult.Secondary)
                 {
                     MasterDetail.NavigationService.Navigate(typeof(SettingsStoragePage));
@@ -2735,16 +2735,7 @@ namespace Telegram.Views
 
         private void UpdateHeader()
         {
-            if (_prevIndex == INDEX_CHATS)
-            {
-                ChatsOptions.Visibility = Visibility.Visible;
-                SearchField.Padding = new Thickness(10, 5, 40, 6);
-            }
-            else
-            {
-                ChatsOptions.Visibility = Visibility.Collapsed;
-                SearchField.Padding = new Thickness(10, 5, 6, 6);
-            }
+            ChatsOptions.Visibility = _prevIndex == INDEX_CHATS ? Visibility.Visible : Visibility.Collapsed;
 
             SearchField.PlaceholderText = _prevIndex == INDEX_SETTINGS
                 ? Strings.SearchInSettings
@@ -3365,6 +3356,7 @@ namespace Telegram.Views
             }
 
             _manageCollapsed = !show;
+            ComposeButton.Visibility = show ? Visibility.Collapsed : Visibility.Visible;
             ManagePanel.Visibility = Visibility.Visible;
 
             var manage = ElementComposition.GetElementVisual(ManagePanel);

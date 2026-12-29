@@ -11,7 +11,7 @@
                    Loaded="OnLoaded"
                    mc:Ignorable="d">
 
-    <Grid Background="Transparent">
+    <Grid Background="{ThemeResource MaterialSurface}">
         <Grid.RowDefinitions>
             <RowDefinition Height="40" />
             <RowDefinition Height="Auto" />
@@ -20,8 +20,10 @@
 
         <StackPanel x:Name="PhonePanel"
                     VerticalAlignment="Center"
-                    Padding="12,0,12,20"
-                    MaxWidth="360"
+                    Padding="24,24,24,20"
+                    Background="{ThemeResource MaterialSurfaceContainer}"
+                    CornerRadius="28"
+                    MaxWidth="400"
                     Grid.Row="1"
                     Grid.RowSpan="2"
                     Canvas.ZIndex="1">
@@ -79,6 +81,8 @@
                         Content="{x:Bind ViewModel.S.OK, Mode=OneWay}"
                         Command="{x:Bind ViewModel.SendCommand}"
                         Style="{StaticResource AccentButtonStyle}"
+                        Background="{ThemeResource MaterialPrimary}"
+                        Foreground="{ThemeResource MaterialOnPrimary}"
                         HorizontalAlignment="Stretch"
                         Margin="0,4,0,8" />
 
@@ -108,8 +112,10 @@
 
         <StackPanel x:Name="TokenPanel"
                     VerticalAlignment="Center"
-                    Padding="12,20"
-                    MaxWidth="360"
+                    Padding="24,20"
+                    Background="{ThemeResource MaterialSurfaceContainer}"
+                    CornerRadius="28"
+                    MaxWidth="400"
                     Grid.Row="1"
                     Grid.RowSpan="2">
             <Grid Width="222"
@@ -198,6 +204,10 @@
                 </Grid>
 
                 <Button Click="Switch1_Click"
+                        Background="{ThemeResource MaterialSecondaryContainer}"
+                        Foreground="{ThemeResource MaterialOnSecondaryContainer}"
+                        MinHeight="44"
+                        CornerRadius="22"
                         Content="{x:Bind ViewModel.S.LoginWithQrCodeSkip, Mode=OneWay}"
                         Style="{StaticResource AccentTextButtonStyle}"
                         HorizontalAlignment="Center" />

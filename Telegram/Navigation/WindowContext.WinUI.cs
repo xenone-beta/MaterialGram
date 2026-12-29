@@ -384,7 +384,7 @@ namespace Telegram.Navigation
         public string Title
         {
             get => _window.Title;
-            set => _window.Title = string.IsNullOrEmpty(value) ? "Material Gram" : value;
+            set => _window.Title = string.IsNullOrEmpty(value) ? "MaterialGram" : value;
         }
 
         private static IntPtr _smallIcon;

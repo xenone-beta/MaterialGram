@@ -64,7 +64,7 @@ namespace Telegram.Common
                 using var key = Registry.CurrentUser.CreateSubKey(@"Software\Classes\AppUserModelId\" + UnpackagedApplicationId);
 
                 // The packaged app's VisualElements DisplayName, so a toast reads the same either way.
-                key.SetValue("DisplayName", "Material Gram");
+                key.SetValue("DisplayName", "MaterialGram");
                 key.SetValue("IconUri", Path.Combine(AppPaths.InstalledPath, @"Assets\Logos\Square44x44Logo.altform-unplated_targetsize-256.png"));
 
                 key.SetValue("CustomActivator", ToastActivator.Clsid.ToString("B"));

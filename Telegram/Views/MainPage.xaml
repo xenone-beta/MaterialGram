@@ -373,12 +373,13 @@
                         </Grid.ColumnDefinitions>
                         <controls:SuggestTextBox x:Name="SearchField"
                                                  PlaceholderText="{CustomResource Search}"
-                                                 Background="{ThemeResource ControlAltFillColorTertiaryBrush}"
-                                                 BorderBrush="{ThemeResource ControlAltFillColorTertiaryBrush}"
+                                                 Background="{ThemeResource MaterialSurfaceContainerHigh}"
+                                                 BorderBrush="Transparent"
                                                  Style="{StaticResource NoDeleteTextBoxStyle}"
                                                  AutomationProperties.LandmarkType="Search"
                                                  StartingIndex="1"
-                                                 Padding="16,5,36,6"
+                                                 Padding="44,5,16,6"
+                                                 MinHeight="40"
                                                  CornerRadius="20"
                                                  VerticalAlignment="Center"
                                                  GotFocus="Search_Click"
@@ -441,6 +442,17 @@
                                 </ItemsControl>
                             </TextBox.Header>-->
                         </controls:SuggestTextBox>
+                        <Grid IsHitTestVisible="False"
+                              Margin="{Binding Margin, ElementName=SearchField}"
+                              Grid.Column="1">
+                            <FontIcon Glyph="&#xE721;"
+                                      FontFamily="Segoe MDL2 Assets"
+                                      FontSize="18"
+                                      Foreground="{ThemeResource MaterialOnSurfaceVariant}"
+                                      HorizontalAlignment="Left"
+                                      Margin="16,0,0,0"
+                                      AutomationProperties.AccessibilityView="Raw" />
+                        </Grid>
 
                         <controls:GlyphButton x:Name="BackButton"
                                               Click="BackButton_Click"
@@ -467,17 +479,6 @@
                                     VerticalAlignment="Center"
                                     Margin="-4,0,0,0"
                                     Grid.Column="2">
-                            <controls:GlyphButton x:Name="ComposeButton"
-                                                  Click="ComposeButton_Click"
-                                                  Glyph="&#xE996;"
-                                                  AutomationProperties.Name="{CustomResource NewConversationShortcut}"
-                                                  ToolTipService.ToolTip="{CustomResource NewConversationShortcut}"
-                                                  FontSize="16"
-                                                  VerticalAlignment="Center"
-                                                  Margin="-36,-4,0,-4"
-                                                  CornerRadius="12"
-                                                  Width="40"
-                                                  Height="32" />
                             <controls:GlyphButton x:Name="Proxy"
                                                   Glyph="&#xEA19;"
                                                   Click="Proxy_Click"
@@ -655,7 +656,7 @@
                                                        CanDragItems="True"
                                                        CanReorderItems="False"
                                                        Orientation="Vertical"
-                                                       Padding="0,0,0,62"
+                                                       Padding="0,0,0,144"
                                                        ScrollViewer.CanContentRenderOutsideBounds="True"
                                                        Grid.RowSpan="2">
                                 <ListView.Header>
@@ -669,7 +670,7 @@
                                                         Style="{StaticResource ListEmptyButtonStyle}"
                                                         Background="Transparent"
                                                         Margin="8,2,8,2"
-                                                        CornerRadius="4">
+                                                        CornerRadius="24">
                                                     <cells:ChatCell x:Name="ArchivedChats"
                                                                     Visibility="Collapsed"
                                                                     Stroke="{ThemeResource ChatLastMessageStateBrush}"
@@ -709,6 +710,46 @@
                                     </TransitionCollection>
                                 </ListView.ItemContainerTransitions>
                             </controls:ChatListListView>
+                            <Button x:Name="ComposeButton"
+                                    Click="ComposeButton_Click"
+                                    AutomationProperties.Name="{CustomResource NewConversationShortcut}"
+                                    ToolTipService.ToolTip="{CustomResource NewConversationShortcut}"
+                                    Width="56"
+                                    Height="56"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Bottom"
+                                    Margin="0,0,16,76"
+                                    Grid.Row="1">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Grid>
+                                            <VisualStateManager.VisualStateGroups>
+                                                <VisualStateGroup x:Name="CommonStates">
+                                                    <VisualState x:Name="Normal" />
+                                                    <VisualState x:Name="PointerOver">
+                                                        <VisualState.Setters>
+                                                            <Setter Target="StateLayer.Opacity" Value="0.08" />
+                                                        </VisualState.Setters>
+                                                    </VisualState>
+                                                    <VisualState x:Name="Pressed">
+                                                        <VisualState.Setters>
+                                                            <Setter Target="StateLayer.Opacity" Value="0.16" />
+                                                        </VisualState.Setters>
+                                                    </VisualState>
+                                                </VisualStateGroup>
+                                            </VisualStateManager.VisualStateGroups>
+                                            <Border Background="#18000000" CornerRadius="16" Margin="0,3,0,-3" />
+                                            <Border Background="{ThemeResource MaterialPrimaryContainer}" CornerRadius="16" />
+                                            <Border x:Name="StateLayer" Background="{ThemeResource MaterialOnPrimaryContainer}" CornerRadius="16" Opacity="0" />
+                                            <FontIcon FontFamily="{StaticResource SymbolThemeFontFamily}"
+                                                      Glyph="&#xE996;"
+                                                      FontSize="24"
+                                                      Foreground="{ThemeResource MaterialOnPrimaryContainer}"
+                                                      AutomationProperties.AccessibilityView="Raw" />
+                                        </Grid>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
 
                             <Border x:Name="ChatsGhost"
                                     IsHitTestVisible="False"
@@ -899,8 +940,8 @@
                                              SelectionChanged="Navigation_SelectionChanged"
                                              IsItemClickEnabled="True"
                                              ItemClick="Navigation_ItemClick"
-                                             Background="{ThemeResource PageSubHeaderBackgroundTranslucentBrush}"
-                                             BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                             Background="{ThemeResource MaterialSurfaceContainer}"
+                                             BorderBrush="{ThemeResource MaterialOutlineVariant}"
                                              BorderThickness="1"
                                              CornerRadius="24">
                             <controls:TopNavView.Template>

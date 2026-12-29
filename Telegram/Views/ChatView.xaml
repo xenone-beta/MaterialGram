@@ -1245,7 +1245,7 @@
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch">
                     <Grid x:Name="TextRoot"
-                          Background="{ThemeResource PageSubHeaderBackgroundBrush2}"
+                          Background="{ThemeResource MaterialSurfaceContainerHigh}"
                           MinHeight="{StaticResource TelegramToolBarHeight}"
                           SizeChanged="TextArea_SizeChanged"
                           CornerRadius="24">
@@ -1336,6 +1336,7 @@
                                   Grid.ColumnSpan="2"
                                   Grid.Row="1">
                                 <richeditor:MessageTextBox x:Name="TextField"
+                                                           Foreground="{ThemeResource MaterialOnSurface}"
                                                            Style="{StaticResource MessageTextBoxComposerStyle}"
                                                            TextInputScope="Chat"
                                                            PreventKeyboardDisplayOnProgrammaticFocus="True"
@@ -1356,6 +1357,8 @@
                                     Grid.Column="1"
                                     Grid.Row="1">
                                 <controls:AnimatedGlyphButton x:Name="ButtonAttach"
+                                                              Foreground="{ThemeResource MaterialOnSurfaceVariant}"
+                                                              CornerRadius="24"
                                                               Click="Attach_Click"
                                                               Glyph="&#xE9D8;"
                                                               AllowFocusOnInteraction="False"

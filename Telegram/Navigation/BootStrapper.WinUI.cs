@@ -280,7 +280,7 @@ namespace Telegram.Navigation
 
             var window = new Window
             {
-                Title = "Material Gram"
+                Title = "MaterialGram"
             };
 
             // Logical pixels in, physical out: AppWindow measures in raw pixels, and these two are

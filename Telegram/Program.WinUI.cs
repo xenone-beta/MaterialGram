@@ -92,7 +92,7 @@ namespace Telegram
             // up. Registering a key here makes every later launch redirect into this process.
             //
             // First, before anything this process would only do for itself.
-            var keyInstance = AppInstance.FindOrRegisterForKey("Telegram");
+            var keyInstance = AppInstance.FindOrRegisterForKey("MaterialGram");
 
             while (!keyInstance.IsCurrent)
             {
@@ -110,7 +110,7 @@ namespace Telegram
 
                 // The instance that held the key has exited, so it is free - unless another launch
                 // took it first, and then this one redirects to that.
-                keyInstance = AppInstance.FindOrRegisterForKey("Telegram");
+                keyInstance = AppInstance.FindOrRegisterForKey("MaterialGram");
             }
 
             // Before any window: the updater waits for this process to be gone, then starts the
@@ -448,7 +448,7 @@ namespace Telegram
                 // Not through Strings: the language pack is a database the running instance has
                 // open, and this process must not touch its data while it lives.
                 var text = LocaleFallback.GetString(nameof(Strings.InstanceNotResponding));
-                var choice = Win32.MessageBoxW(IntPtr.Zero, text, "Telegram", Win32.MB_YESNO | Win32.MB_ICONWARNING | Win32.MB_SETFOREGROUND);
+                var choice = Win32.MessageBoxW(IntPtr.Zero, text, "MaterialGram", Win32.MB_YESNO | Win32.MB_ICONWARNING | Win32.MB_SETFOREGROUND);
 
                 // The question can outlive its reason: the instance may have answered meanwhile, or
                 // been ended by another launch that asked the same thing.

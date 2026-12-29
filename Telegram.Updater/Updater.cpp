@@ -309,7 +309,7 @@ namespace
     void Launch()
     {
         std::wstring directory = Path(L"app");
-        std::wstring command = L"\"" + directory + L"\\Telegram.exe\"";
+        std::wstring command = L"\"" + directory + L"\\MaterialGram.Client.exe\"";
 
         STARTUPINFOW startup{ sizeof(startup) };
         PROCESS_INFORMATION process{};
@@ -358,12 +358,12 @@ namespace
             return file == L".update" || file == L".delete";
         }), files.end());
 
-        // Last: until it is replaced, the installed Telegram.exe is the old version, which starts
+        // Last: until it is replaced, the installed MaterialGram.Client.exe is the old version, which starts
         // this updater again whenever a newer one is staged. An update cut short by a crash or a
         // shutdown is picked up at the next launch.
         auto exe = std::find_if(files.begin(), files.end(), [](const std::wstring& file)
         {
-            return _wcsicmp(file.c_str(), L"Telegram.exe") == 0;
+            return _wcsicmp(file.c_str(), L"MaterialGram.Client.exe") == 0;
         });
 
         if (exe != files.end())

@@ -1,4 +1,4 @@
-name: Material Gram Windows
+name: MaterialGram Windows
 on:
   workflow_dispatch:
   push:
@@ -53,7 +53,7 @@ jobs:
         run: |
           .\Build.WinUI.ps1 -Platform x64 -Configuration Release -Unpackaged
           $dir = 'Telegram\bin\winui-unpackaged\x64\Release\publish'
-          foreach ($file in 'Telegram.exe','MaterialGram.exe') {
+          foreach ($file in 'MaterialGram.Client.exe','MaterialGram.exe') {
             if (!(Test-Path "$dir\$file")) { throw "Missing $file" }
           }
           Copy-Item LICENSE,MaterialGram-*.unigram-theme $dir

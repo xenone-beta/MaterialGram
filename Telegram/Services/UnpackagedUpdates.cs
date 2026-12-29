@@ -32,7 +32,7 @@ namespace Telegram.Services
 {
     /// <summary>
     /// Updates for the build Telegram.Installer puts on disk, which has no identity for
-    /// PackageManager to install over. The app downloads Telegram-&lt;version&gt;-&lt;arch&gt;.zip,
+    /// PackageManager to install over. The app downloads MaterialGram-&lt;version&gt;-&lt;arch&gt;.zip,
     /// checks it against its manifest and extracts the files that differ from the running version;
     /// once the app has exited, Telegram.Updater copies them over it.
     ///
@@ -53,7 +53,7 @@ namespace Telegram.Services
         private static readonly SemaphoreSlim _stageLock = new(1, 1);
 
         // The one thing the app writes into app\ itself: WebView2's default profile, beside the exe.
-        private const string WebViewProfile = "Telegram.exe.WebView2";
+        private const string WebViewProfile = "MaterialGram.Client.exe.WebView2";
 
         private static string RootPath => Path.GetDirectoryName(AppPaths.LocalPath);
 
@@ -82,7 +82,7 @@ namespace Telegram.Services
         public const string Extension = ".zip";
 
         /// <summary>
-        /// Telegram-13.0.1.0-x64.zip. Anything else in the channel is for another flavour or
+        /// MaterialGram-13.0.1.0-x64.zip. Anything else in the channel is for another flavour or
         /// another architecture.
         /// </summary>
         public static bool TryParseFileName(string fileName, out Version version)
@@ -96,7 +96,7 @@ namespace Telegram.Services
 
             var split = Path.GetFileNameWithoutExtension(fileName).Split('-');
             return split.Length == 3
-                && split[0] == "Telegram"
+                && split[0] == "MaterialGram"
                 && split[2] == ArchitectureName
                 && Version.TryParse(split[1], out version);
         }
@@ -397,9 +397,9 @@ namespace Telegram.Services
 
             // The updater relaunches one and is run from a copy of the other, and whatever the
             // manifest does not list is deleted from app\.
-            if (!shipped.Contains("Telegram.exe") || !shipped.Contains("Updater.exe"))
+            if (!shipped.Contains("MaterialGram.Client.exe") || !shipped.Contains("Updater.exe"))
             {
-                throw new InvalidDataException($"{source} has no Telegram.exe or Updater.exe");
+                throw new InvalidDataException($"{source} has no MaterialGram.Client.exe or Updater.exe");
             }
 
             // Every file may have been unchanged, leaving nothing to stage but the marker.

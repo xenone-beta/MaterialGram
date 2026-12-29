@@ -81,8 +81,8 @@
     <!-- It compares WinRT.Runtime against the CsWinRT 2 version the Windows App SDK was built with. -->
     <WindowsAppSDKVerifyWinrtRuntimeVersion Condition="'$(TelegramCsWinRT)' == '3'">false</WindowsAppSDKVerifyWinrtRuntimeVersion>
 
-    <AssemblyTitle>Material Gram</AssemblyTitle>
-    <Product>Material Gram</Product>
+    <AssemblyTitle>MaterialGram</AssemblyTitle>
+    <Product>MaterialGram</Product>
     <Copyright>Copyright ©  2015</Copyright>
 
     <!-- WINUI3 is the constant the shared sources switch on for the UI framework, and UNPACKAGED
@@ -250,12 +250,12 @@
          hand the packaging whatever the last build wrote. -->
     <WinUIIdentity Condition="'$(WinUIIdentity)' == ''">Layout</WinUIIdentity>
     <WinUIPackageIdentity Condition="'$(WinUIIdentity)' == 'Bundle'">MaterialGram.WinUIBundle</WinUIPackageIdentity>
-    <WinUIPackageDisplayName Condition="'$(WinUIIdentity)' == 'Bundle'">Material Gram (bundle)</WinUIPackageDisplayName>
+    <WinUIPackageDisplayName Condition="'$(WinUIIdentity)' == 'Bundle'">MaterialGram (bundle)</WinUIPackageDisplayName>
     <!-- Distinct from the layout's, so the two installed at once do not claim the same protocol,
          alias and file type - the shell gives a duplicate to one of them and does not say which. -->
     <WinUIClaimSuffix Condition="'$(WinUIIdentity)' == 'Bundle'">materialgram-bundle</WinUIClaimSuffix>
     <WinUIPackageIdentity Condition="'$(WinUIPackageIdentity)' == ''">MaterialGram.WinUI</WinUIPackageIdentity>
-    <WinUIPackageDisplayName Condition="'$(WinUIPackageDisplayName)' == ''">Material Gram</WinUIPackageDisplayName>
+    <WinUIPackageDisplayName Condition="'$(WinUIPackageDisplayName)' == ''">MaterialGram</WinUIPackageDisplayName>
     <WinUIClaimSuffix Condition="'$(WinUIClaimSuffix)' == ''">materialgram</WinUIClaimSuffix>
     <!-- One per identity, and none shared with the unpackaged one in ToastActivator.cs: a CLSID
          names a single server, and these can all be installed on one machine. -->

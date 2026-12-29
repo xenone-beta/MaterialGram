@@ -3024,7 +3024,7 @@ namespace Telegram.Services.Wallet
         {
             var version = AppIdentity.Version;
 
-            return new TonConnectDevice(TonConnectDevicePlatform.Windows, "Unigram",
+            return new TonConnectDevice(TonConnectDevicePlatform.Windows, "MaterialGram",
                 string.Format("{0}.{1}.{2}", version.Major, version.Minor, version.Build));
         }
 

@@ -46,7 +46,7 @@
         </desktop:Extension>
         <com:Extension Category="windows.comServer">
           <com:ComServer>
-            <com:ExeServer Executable="Telegram.exe" Arguments="-ToastActivated" DisplayName="Unigram">
+            <com:ExeServer Executable="Telegram.exe" Arguments="-ToastActivated" DisplayName="MaterialGram">
               <com:Class Id="{$ToastActivatorClsid}" />
             </com:ExeServer>
           </com:ComServer>

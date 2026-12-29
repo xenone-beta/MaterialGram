@@ -18,7 +18,7 @@
   #define OutputDir "."
 #endif
 
-#define AppName "Material Gram"
+#define AppName "MaterialGram"
 ; Toast.RegisterApplication's, which the app sets on its process: the shortcuts must carry the same
 ; one, or a pinned shortcut and the running window are two taskbar buttons.
 #define AppUserModelId "MaterialGram.Windows"
@@ -30,7 +30,7 @@ AppId={{3AC7DA0F-4F85-44E8-A3F4-DBAE99A4720B}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName}
-AppPublisher=Material Gram
+AppPublisher=MaterialGram
 VersionInfoVersion={#AppVersion}
 
 ; Fixed, because AppPaths keeps LocalState, LocalCache and TempState under the same root.
@@ -67,7 +67,7 @@ CloseApplications=force
 RestartApplications=no
 
 OutputDir={#OutputDir}
-OutputBaseFilename=Telegram-{#AppVersion}-{#Arch}-setup
+OutputBaseFilename=MaterialGram-{#AppVersion}-{#Arch}-setup
 SetupIconFile=Telegram.ico
 Compression=lzma2/max
 SolidCompression=yes

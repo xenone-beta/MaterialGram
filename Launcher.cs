@@ -7,19 +7,23 @@ using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using System.Drawing;
 
+[assembly: System.Reflection.AssemblyTitle("MaterialGram")]
+[assembly: System.Reflection.AssemblyProduct("MaterialGram")]
+
 internal sealed class Launcher : Form
 {
+    static string protocol;
     static readonly string Folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "MaterialGram.Windows");
     static readonly string Settings = Path.Combine(Folder, "api.bin");
     readonly TextBox id = new TextBox();
     readonly TextBox hash = new TextBox { UseSystemPasswordChar = true };
     readonly CheckBox remember = new CheckBox { Text = "Запомнить на этом ПК", Checked = true };
-    readonly Button next = new Button { Text = "Открыть Material Gram", BackColor = Color.FromArgb(103,80,164), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
+    readonly Button next = new Button { Text = "Открыть MaterialGram", BackColor = Color.FromArgb(103,80,164), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
     readonly LinkLabel keys = new LinkLabel { Text = "Получить ключи на my.telegram.org" };
 
     Launcher()
     {
-        Text = "Material Gram";
+        Text = "MaterialGram";
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Font = new Font("Segoe UI", 11);
         BackColor = Color.FromArgb(250,246,255);
@@ -27,7 +31,7 @@ internal sealed class Launcher : Form
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         ClientSize = new Size(420, 374);
-        Add(new Label { Text="Material Gram", Font=new Font("Segoe UI", 19, FontStyle.Bold) }, 18, 46);
+        Add(new Label { Text="MaterialGram", Font=new Font("Segoe UI", 19, FontStyle.Bold) }, 18, 46);
         Add(new Label { Text="api_id" }, 78, 24);
         Add(id,104,30);
         Add(new Label { Text="api_hash" },146,24);
@@ -77,9 +81,10 @@ internal sealed class Launcher : Form
     static void Launch(string number, string secret)
     {
         string dir = AppDomain.CurrentDomain.BaseDirectory;
-        var start = new ProcessStartInfo(Path.Combine(dir,"Telegram.exe")) { WorkingDirectory=dir, UseShellExecute=false };
+        var start = new ProcessStartInfo(Path.Combine(dir,"MaterialGram.Client.exe")) { WorkingDirectory=dir, UseShellExecute=false };
         start.EnvironmentVariables["MG_API_ID"]=number;
         start.EnvironmentVariables["MG_API_HASH"]=secret;
+        if (protocol != null) start.Arguments = "\"" + protocol + "\"";
         Process.Start(start);
     }
 
@@ -87,6 +92,11 @@ internal sealed class Launcher : Form
     static void Main(string[] args)
     {
         Application.EnableVisualStyles();
+        if (args.Length == 1 && args[0].StartsWith("----ms-protocol:",StringComparison.Ordinal)
+            && args[0].IndexOfAny(new char[] { '"', '\\', '\r', '\n' }) < 0)
+        {
+            protocol = args[0];
+        }
         if (File.Exists(Settings) && Array.IndexOf(args,"--setup") < 0 && (Control.ModifierKeys & Keys.Shift)==0)
         {
             try

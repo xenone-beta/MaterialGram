@@ -13,18 +13,32 @@
         <ResourceDictionary>
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Default">
+                    <SolidColorBrush x:Key="MaterialPrimary" Color="#D0BCFF" />
+                    <SolidColorBrush x:Key="MaterialOnPrimary" Color="#381E72" />
+                    <SolidColorBrush x:Key="MaterialPrimaryHover" Color="#C4ABF6" />
+                    <SolidColorBrush x:Key="MaterialPrimaryPressed" Color="#B99CEB" />
+                    <SolidColorBrush x:Key="MaterialPrimaryContainer" Color="#4F378B" />
+                    <SolidColorBrush x:Key="MaterialOnPrimaryContainer" Color="#EADDFF" />
+                    <SolidColorBrush x:Key="MaterialSecondaryContainer" Color="#4A4458" />
+                    <SolidColorBrush x:Key="MaterialOnSecondaryContainer" Color="#E8DEF8" />
+                    <SolidColorBrush x:Key="MaterialSurface" Color="#141218" />
+                    <SolidColorBrush x:Key="MaterialOnSurface" Color="#E6E0E9" />
+                    <SolidColorBrush x:Key="MaterialOnSurfaceVariant" Color="#CAC4D0" />
+                    <SolidColorBrush x:Key="MaterialSurfaceContainer" Color="#211F26" />
+                    <SolidColorBrush x:Key="MaterialSurfaceContainerHigh" Color="#2B2930" />
+                    <SolidColorBrush x:Key="MaterialSurfaceContainerHighest" Color="#36343B" />
+                    <SolidColorBrush x:Key="MaterialOutlineVariant" Color="#49454F" />
+                    <SolidColorBrush x:Key="MaterialSelectedHover" Color="#554D66" />
+                    <SolidColorBrush x:Key="MaterialSelectedPressed" Color="#625773" />
                     <StaticResource x:Key="SettingsItemBorderBrush"
                                     ResourceKey="CardStrokeColorDefaultBrush" />
                     <StaticResource x:Key="SettingsItemBorderBrushPointerOver"
                                     ResourceKey="ControlElevationBorderBrush" />
                     <StaticResource x:Key="SettingsItemBorderBrushPressed"
                                     ResourceKey="ControlStrokeColorDefault" />
-                    <StaticResource x:Key="SettingsItemBackground"
-                                    ResourceKey="CardBackgroundFillColorDefaultBrush" />
-                    <StaticResource x:Key="SettingsItemBackgroundPointerOver"
-                                    ResourceKey="ControlFillColorSecondaryBrush" />
-                    <StaticResource x:Key="SettingsItemBackgroundPressed"
-                                    ResourceKey="ControlFillColorTertiaryBrush" />
+                    <SolidColorBrush x:Key="SettingsItemBackground" Color="#211F26" />
+                    <SolidColorBrush x:Key="SettingsItemBackgroundPointerOver" Color="#2B2930" />
+                    <SolidColorBrush x:Key="SettingsItemBackgroundPressed" Color="#36343B" />
 
                     <StaticResource x:Key="SettingsPageBackground"
                                     ResourceKey="SystemControlTransparentBrush" />
@@ -71,18 +85,32 @@
                     </LinearGradientBrush>
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="MaterialPrimary" Color="#6750A4" />
+                    <SolidColorBrush x:Key="MaterialOnPrimary" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="MaterialPrimaryHover" Color="#755DB0" />
+                    <SolidColorBrush x:Key="MaterialPrimaryPressed" Color="#594393" />
+                    <SolidColorBrush x:Key="MaterialPrimaryContainer" Color="#EADDFF" />
+                    <SolidColorBrush x:Key="MaterialOnPrimaryContainer" Color="#21005D" />
+                    <SolidColorBrush x:Key="MaterialSecondaryContainer" Color="#E8DEF8" />
+                    <SolidColorBrush x:Key="MaterialOnSecondaryContainer" Color="#1D192B" />
+                    <SolidColorBrush x:Key="MaterialSurface" Color="#FFFBFE" />
+                    <SolidColorBrush x:Key="MaterialOnSurface" Color="#1D1B20" />
+                    <SolidColorBrush x:Key="MaterialOnSurfaceVariant" Color="#49454F" />
+                    <SolidColorBrush x:Key="MaterialSurfaceContainer" Color="#F3EDF7" />
+                    <SolidColorBrush x:Key="MaterialSurfaceContainerHigh" Color="#ECE6F0" />
+                    <SolidColorBrush x:Key="MaterialSurfaceContainerHighest" Color="#E6E0E9" />
+                    <SolidColorBrush x:Key="MaterialOutlineVariant" Color="#CAC4D0" />
+                    <SolidColorBrush x:Key="MaterialSelectedHover" Color="#DFD3F2" />
+                    <SolidColorBrush x:Key="MaterialSelectedPressed" Color="#D6C7EC" />
                     <StaticResource x:Key="SettingsItemBorderBrush"
                                     ResourceKey="CardStrokeColorDefaultBrush" />
                     <StaticResource x:Key="SettingsItemBorderBrushPointerOver"
                                     ResourceKey="ControlElevationBorderBrush" />
                     <StaticResource x:Key="SettingsItemBorderBrushPressed"
                                     ResourceKey="ControlStrokeColorDefault" />
-                    <StaticResource x:Key="SettingsItemBackground"
-                                    ResourceKey="CardBackgroundFillColorDefaultBrush" />
-                    <StaticResource x:Key="SettingsItemBackgroundPointerOver"
-                                    ResourceKey="ControlFillColorSecondaryBrush" />
-                    <StaticResource x:Key="SettingsItemBackgroundPressed"
-                                    ResourceKey="ControlFillColorTertiaryBrush" />
+                    <SolidColorBrush x:Key="SettingsItemBackground" Color="#F3EDF7" />
+                    <SolidColorBrush x:Key="SettingsItemBackgroundPointerOver" Color="#ECE6F0" />
+                    <SolidColorBrush x:Key="SettingsItemBackgroundPressed" Color="#E6E0E9" />
 
                     <StaticResource x:Key="SettingsPageBackground"
                                     ResourceKey="SystemControlTransparentBrush" />
@@ -125,6 +153,25 @@
                                           Offset="0" />
                         </LinearGradientBrush.GradientStops>
                     </LinearGradientBrush>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="MaterialPrimary" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="MaterialOnPrimary" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                    <SolidColorBrush x:Key="MaterialPrimaryHover" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="MaterialPrimaryPressed" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="MaterialPrimaryContainer" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="MaterialOnPrimaryContainer" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                    <SolidColorBrush x:Key="MaterialSecondaryContainer" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="MaterialOnSecondaryContainer" Color="{ThemeResource SystemColorHighlightTextColor}" />
+                    <SolidColorBrush x:Key="MaterialSurface" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="MaterialOnSurface" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="MaterialOnSurfaceVariant" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="MaterialSurfaceContainer" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="MaterialSurfaceContainerHigh" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="MaterialSurfaceContainerHighest" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="MaterialOutlineVariant" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="MaterialSelectedHover" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="MaterialSelectedPressed" Color="{ThemeResource SystemColorHighlightColor}" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
 

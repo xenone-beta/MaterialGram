@@ -24,7 +24,7 @@ namespace Telegram.Controls
         {
             DefaultStyleKey = typeof(VersionLabel);
 
-            Content = "Unigram " + GetVersion();
+            Content = "MaterialGram " + GetVersion();
 
             Click += OnClick;
             ContextRequested += OnContextRequested;

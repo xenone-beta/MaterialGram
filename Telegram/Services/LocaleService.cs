@@ -187,6 +187,11 @@ namespace Telegram.Services
 
         public string GetString(string key)
         {
+            if (key == "AppName" || key == "AppDisplayName")
+            {
+                return "MaterialGram";
+            }
+
             if (_pack.Ordinary.TryGetValue(key, out string value))
             {
                 return value;
@@ -195,8 +200,9 @@ namespace Telegram.Services
             var result = Client.Execute(new GetLanguagePackString(_languagePath, LANGPACK, _languageCode, key));
             if (result is LanguagePackStringValueOrdinary ordinary)
             {
-                _pack.Ordinary[key] = ordinary.Value;
-                return ordinary.Value;
+                var text = ordinary.Value.Replace("Unigram", "MaterialGram");
+                _pack.Ordinary[key] = text;
+                return text;
             }
 
 #if zDEBUG
@@ -281,7 +287,7 @@ namespace Telegram.Services
                     switch (value.Value)
                     {
                         case LanguagePackStringValueOrdinary ordinary:
-                            pack.Ordinary[value.Key] = ordinary.Value;
+                            pack.Ordinary[value.Key] = ordinary.Value.Replace("Unigram", "MaterialGram");
                             break;
                         case LanguagePackStringValuePluralized pluralized:
                             pack.Pluralized[value.Key] = Forms(pluralized);

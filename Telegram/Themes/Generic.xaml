@@ -5218,30 +5218,33 @@
                                 <VisualState x:Name="Pressed" />
                                 <VisualState x:Name="Selected">
                                     <VisualState.Setters>
+                                        <Setter Target="ActivePill.Opacity" Value="1" />
                                         <Setter Target="ContentPresenter.Foreground"
-                                                Value="{ThemeResource AccentButtonBackground}" />
+                                                Value="{ThemeResource MaterialPrimary}" />
                                         <Setter Target="Icon.Foreground"
-                                                Value="{ThemeResource AccentButtonBackground}" />
+                                                Value="{ThemeResource MaterialOnSecondaryContainer}" />
                                         <Setter Target="Icon.(muxc:AnimatedIcon.State)"
                                                 Value="Selected" />
                                     </VisualState.Setters>
                                 </VisualState>
                                 <VisualState x:Name="PointerOverSelected">
                                     <VisualState.Setters>
+                                        <Setter Target="ActivePill.Opacity" Value="1" />
                                         <Setter Target="ContentPresenter.Foreground"
-                                                Value="{ThemeResource AccentButtonBackground}" />
+                                                Value="{ThemeResource MaterialPrimary}" />
                                         <Setter Target="Icon.Foreground"
-                                                Value="{ThemeResource AccentButtonBackground}" />
+                                                Value="{ThemeResource MaterialOnSecondaryContainer}" />
                                         <Setter Target="Icon.(muxc:AnimatedIcon.State)"
                                                 Value="Selected" />
                                     </VisualState.Setters>
                                 </VisualState>
                                 <VisualState x:Name="PressedSelected">
                                     <VisualState.Setters>
+                                        <Setter Target="ActivePill.Opacity" Value="1" />
                                         <Setter Target="ContentPresenter.Foreground"
-                                                Value="{ThemeResource AccentButtonBackground}" />
+                                                Value="{ThemeResource MaterialPrimary}" />
                                         <Setter Target="Icon.Foreground"
-                                                Value="{ThemeResource AccentButtonBackground}" />
+                                                Value="{ThemeResource MaterialOnSecondaryContainer}" />
                                         <Setter Target="Icon.(muxc:AnimatedIcon.State)"
                                                 Value="Selected" />
                                     </VisualState.Setters>
@@ -5309,6 +5312,14 @@
                             <RowDefinition />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
+                        <Border x:Name="ActivePill"
+                                Width="56"
+                                Height="28"
+                                Margin="0,4,0,-4"
+                                CornerRadius="14"
+                                Background="{ThemeResource MaterialSecondaryContainer}"
+                                Opacity="0"
+                                IsHitTestVisible="False" />
                         <muxc:AnimatedIcon x:Name="Icon"
                                            muxc:AnimatedIcon.State="Normal"
                                            Source="{TemplateBinding IconSource}"
@@ -5344,7 +5355,7 @@
                               Opacity="0.15"
                               Grid.RowSpan="2">
                             <Rectangle x:Name="SelectionIndicator"
-                                       Fill="{ThemeResource AccentButtonBackground}"
+                                       Fill="{ThemeResource MaterialPrimary}"
                                        Opacity="0"
                                        RadiusX="20"
                                        RadiusY="20" />
@@ -7029,6 +7040,8 @@
     </Style>
 
     <Style TargetType="local:SettingsButton">
+        <Setter Property="CornerRadius"
+                Value="16" />
         <Setter Property="Background"
                 Value="{ThemeResource SettingsItemBackground}" />
         <Setter Property="BorderBrush"
@@ -7036,7 +7049,7 @@
         <Setter Property="BorderThickness"
                 Value="0" />
         <Setter Property="Padding"
-                Value="12,0,0,0" />
+                Value="16,0,8,0" />
         <Setter Property="HorizontalContentAlignment"
                 Value="Left" />
         <Setter Property="HorizontalAlignment"
@@ -7056,7 +7069,7 @@
         <Setter Property="Height"
                 Value="Auto" />
         <Setter Property="MinHeight"
-                Value="48" />
+                Value="56" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="local:SettingsButton">
@@ -7676,19 +7689,19 @@
                                 <VisualState x:Name="Normal" />
                                 <VisualState x:Name="PointerOver">
                                     <Storyboard>
-                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Background"
-                                                                       Storyboard.TargetName="RootGrid">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Fill"
+                                                                       Storyboard.TargetName="ContentBackground">
                                             <DiscreteObjectKeyFrame KeyTime="0"
-                                                                    Value="{ThemeResource NavigationViewItemBackgroundPointerOver}" />
+                                                                    Value="{ThemeResource MaterialPrimaryHover}" />
                                         </ObjectAnimationUsingKeyFrames>
                                     </Storyboard>
                                 </VisualState>
                                 <VisualState x:Name="Pressed">
                                     <Storyboard>
-                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Background"
-                                                                       Storyboard.TargetName="RootGrid">
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Fill"
+                                                                       Storyboard.TargetName="ContentBackground">
                                             <DiscreteObjectKeyFrame KeyTime="0"
-                                                                    Value="{ThemeResource NavigationViewItemBackgroundPressed}" />
+                                                                    Value="{ThemeResource MaterialPrimaryPressed}" />
                                         </ObjectAnimationUsingKeyFrames>
                                     </Storyboard>
                                 </VisualState>
@@ -7737,16 +7750,16 @@
                             </VisualStateGroup>
                         </VisualStateManager.VisualStateGroups>
                         <Ellipse x:Name="ContentBackground"
-                                 Fill="{ThemeResource MessageAccentBrush}"
-                                 Width="32"
-                                 Height="32" />
+                                 Fill="{ThemeResource MaterialPrimary}"
+                                 Width="40"
+                                 Height="40" />
 
                         <Grid x:Name="StarsRoot"
                               Visibility="Collapsed"
                               IsHitTestVisible="False"
-                              CornerRadius="16"
-                              Width="32"
-                              Height="32">
+                              CornerRadius="20"
+                              Width="40"
+                              Height="40">
                             <!-- Not viewport aware: ChatView shows and hides the button by scaling its
                                  visual from and to 0, and XAML's effective viewport walk faults in
                                  TransformRect on a transform it cannot invert. So nothing reports it
@@ -7764,7 +7777,7 @@
                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                    AutomationProperties.AccessibilityView="Raw"
-                                   Foreground="#FFFFFF"
+                                   Foreground="{ThemeResource MaterialOnPrimary}"
                                    Text="&#xEB06;" />
 
                         <TextBlock x:Name="ExpiresInLabel"
@@ -7777,11 +7790,11 @@
                         <local:ProgressRingIndeterminate x:Name="RewriteRing"
                                                          Visibility="Collapsed"
                                                          IsHitTestVisible="False"
-                                                         Stroke="#FFFFFF"
+                                                         Stroke="{ThemeResource MaterialOnPrimary}"
                                                          Fill="Transparent"
                                                          StrokeThickness="2.5"
-                                                         Width="28"
-                                                         Height="28" />
+                                                         Width="36"
+                                                         Height="36" />
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>
@@ -9489,7 +9502,7 @@
         <Setter Property="FocusVisualMargin"
                 Value="0" />
         <Setter Property="CornerRadius"
-                Value="4" />
+                Value="24" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListViewItem">
@@ -9520,7 +9533,7 @@
                                         <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderBackground"
                                                                        Storyboard.TargetProperty="Fill">
                                             <DiscreteObjectKeyFrame KeyTime="0"
-                                                                    Value="{ThemeResource ListViewItemBackgroundPointerOver}" />
+                                                                    Value="{ThemeResource MaterialSurfaceContainerHigh}" />
                                         </ObjectAnimationUsingKeyFrames>
                                         <DoubleAnimation Storyboard.TargetName="MultiSelectBackground"
                                                          Storyboard.TargetProperty="Opacity"
@@ -9529,7 +9542,7 @@
                                         <ObjectAnimationUsingKeyFrames Storyboard.TargetName="MultiSelectBackground"
                                                                        Storyboard.TargetProperty="Fill">
                                             <DiscreteObjectKeyFrame KeyTime="0"
-                                                                    Value="{ThemeResource ListViewItemBackgroundPointerOver}" />
+                                                                    Value="{ThemeResource MaterialSurfaceContainerHigh}" />
                                         </ObjectAnimationUsingKeyFrames>
                                         <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
                                                                        Storyboard.TargetProperty="Foreground">
@@ -9549,7 +9562,7 @@
                                         <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderBackground"
                                                                        Storyboard.TargetProperty="Fill">
                                             <DiscreteObjectKeyFrame KeyTime="0"
-                                                                    Value="{ThemeResource ListViewItemBackgroundPressed}" />
+                                                                    Value="{ThemeResource MaterialSurfaceContainerHighest}" />
                                         </ObjectAnimationUsingKeyFrames>
                                         <DoubleAnimation Storyboard.TargetName="MultiSelectBackground"
                                                          Storyboard.TargetProperty="Opacity"
@@ -9558,7 +9571,7 @@
                                         <ObjectAnimationUsingKeyFrames Storyboard.TargetName="MultiSelectBackground"
                                                                        Storyboard.TargetProperty="Fill">
                                             <DiscreteObjectKeyFrame KeyTime="0"
-                                                                    Value="{ThemeResource ListViewItemBackgroundPressed}" />
+                                                                    Value="{ThemeResource MaterialSurfaceContainerHighest}" />
                                         </ObjectAnimationUsingKeyFrames>
                                         <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
                                                                        Storyboard.TargetProperty="Foreground">
@@ -9582,7 +9595,7 @@
                                         <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderBackground"
                                                                        Storyboard.TargetProperty="Fill">
                                             <DiscreteObjectKeyFrame KeyTime="0"
-                                                                    Value="{ThemeResource ListViewItemBackgroundSelected}" />
+                                                                    Value="{ThemeResource MaterialSecondaryContainer}" />
                                         </ObjectAnimationUsingKeyFrames>
                                         <DoubleAnimation Storyboard.TargetName="MultiSelectBackground"
                                                          Storyboard.TargetProperty="Opacity"
@@ -9591,7 +9604,7 @@
                                         <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
                                                                        Storyboard.TargetProperty="Foreground">
                                             <DiscreteObjectKeyFrame KeyTime="0"
-                                                                    Value="{ThemeResource ListViewItemForegroundSelected}" />
+                                                                    Value="{ThemeResource MaterialOnSecondaryContainer}" />
                                         </ObjectAnimationUsingKeyFrames>
                                     </Storyboard>
                                 </VisualState>
@@ -9610,7 +9623,7 @@
                                         <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderBackground"
                                                                        Storyboard.TargetProperty="Fill">
                                             <DiscreteObjectKeyFrame KeyTime="0"
-                                                                    Value="{ThemeResource ListViewItemBackgroundSelectedPointerOver}" />
+                                                                    Value="{ThemeResource MaterialSelectedHover}" />
                                         </ObjectAnimationUsingKeyFrames>
                                         <DoubleAnimation Storyboard.TargetName="MultiSelectBackground"
                                                          Storyboard.TargetProperty="Opacity"
@@ -9619,12 +9632,12 @@
                                         <ObjectAnimationUsingKeyFrames Storyboard.TargetName="MultiSelectBackground"
                                                                        Storyboard.TargetProperty="Fill">
                                             <DiscreteObjectKeyFrame KeyTime="0"
-                                                                    Value="{ThemeResource ListViewItemBackgroundPointerOver}" />
+                                                                    Value="{ThemeResource MaterialSurfaceContainerHigh}" />
                                         </ObjectAnimationUsingKeyFrames>
                                         <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
                                                                        Storyboard.TargetProperty="Foreground">
                                             <DiscreteObjectKeyFrame KeyTime="0"
-                                                                    Value="{ThemeResource ListViewItemForegroundSelectedPointerOver}" />
+                                                                    Value="{ThemeResource MaterialOnSecondaryContainer}" />
                                         </ObjectAnimationUsingKeyFrames>
                                     </Storyboard>
                                 </VisualState>
@@ -9643,7 +9656,7 @@
                                         <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BorderBackground"
                                                                        Storyboard.TargetProperty="Fill">
                                             <DiscreteObjectKeyFrame KeyTime="0"
-                                                                    Value="{ThemeResource ListViewItemBackgroundSelectedPressed}" />
+                                                                    Value="{ThemeResource MaterialSelectedPressed}" />
                                         </ObjectAnimationUsingKeyFrames>
                                         <DoubleAnimation Storyboard.TargetName="MultiSelectBackground"
                                                          Storyboard.TargetProperty="Opacity"
@@ -9652,12 +9665,12 @@
                                         <ObjectAnimationUsingKeyFrames Storyboard.TargetName="MultiSelectBackground"
                                                                        Storyboard.TargetProperty="Fill">
                                             <DiscreteObjectKeyFrame KeyTime="0"
-                                                                    Value="{ThemeResource ListViewItemBackgroundPressed}" />
+                                                                    Value="{ThemeResource MaterialSurfaceContainerHighest}" />
                                         </ObjectAnimationUsingKeyFrames>
                                         <ObjectAnimationUsingKeyFrames Storyboard.TargetName="ContentPresenter"
                                                                        Storyboard.TargetProperty="Foreground">
                                             <DiscreteObjectKeyFrame KeyTime="0"
-                                                                    Value="{ThemeResource ListViewItemForegroundSelectedPressed}" />
+                                                                    Value="{ThemeResource MaterialOnSecondaryContainer}" />
                                         </ObjectAnimationUsingKeyFrames>
                                     </Storyboard>
                                 </VisualState>
@@ -9814,8 +9827,8 @@
 
                         </VisualStateManager.VisualStateGroups>
                         <Rectangle x:Name="BorderBackground"
-                                   RadiusX="4"
-                                   RadiusY="4"
+                                   RadiusX="24"
+                                   RadiusY="24"
                                    IsHitTestVisible="False"
                                    Fill="{ThemeResource SystemControlHighlightListAccentLowBrush}"
                                    Opacity="0" />
@@ -9823,8 +9836,8 @@
                              drawn in the color meant for a highlighted background. -->
                         <Rectangle x:Name="MultiSelectBackground"
                                    Visibility="Collapsed"
-                                   RadiusX="4"
-                                   RadiusY="4"
+                                   RadiusX="24"
+                                   RadiusY="24"
                                    IsHitTestVisible="False"
                                    Fill="{ThemeResource SystemControlHighlightTransparentBrush}"
                                    Opacity="0" />
@@ -9903,7 +9916,7 @@
         <Setter Property="Margin"
                 Value="8,2,8,2" />
         <Setter Property="CornerRadius"
-                Value="4" />
+                Value="24" />
     </Style>
 
     <Style TargetType="local:AnimatedTextBlock">
